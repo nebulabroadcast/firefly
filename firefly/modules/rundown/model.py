@@ -162,7 +162,7 @@ class RundownModel(FireflyViewModel):
     def supportedDropActions(self):
         return Qt.DropAction.CopyAction | Qt.DropAction.MoveAction
 
-    def mime_data(self, indices):
+    def mimeData(self, indices):
         rows = []
         for index in indices:
             if index.row() in rows:

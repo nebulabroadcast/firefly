@@ -296,8 +296,8 @@ class SchedulerDayWidget(SchedulerVerticalBar):
     def dragEnterEvent(self, evt):
         if not firefly.user.can("scheduler_edit", self.calendar.id_channel):
             return
-        if evt.mime_data().hasFormat("application/nx.asset"):
-            d = evt.mime_data().data("application/nx.asset").data()
+        if evt.mimeData().hasFormat("application/nx.asset"):
+            d = evt.mimeData().data("application/nx.asset").data()
             d = json.loads(d.decode("ascii"))
             if len(d) != 1:
                 evt.ignore()
@@ -314,8 +314,8 @@ class SchedulerDayWidget(SchedulerVerticalBar):
             )  # TODO: SOMETHING MORE CLEVER
             evt.accept()
 
-        elif evt.mime_data().hasFormat("application/nx.event"):
-            d = evt.mime_data().data("application/nx.event").data()
+        elif evt.mimeData().hasFormat("application/nx.event"):
+            d = evt.mimeData().data("application/nx.event").data()
             d = json.loads(d.decode("ascii"))
             if len(d) != 1:
                 evt.ignore()

@@ -98,7 +98,7 @@ class BrowserModel(FireflyViewModel):
     def mimeTypes(self):
         return ["application/nx.asset"]
 
-    def mime_data(self, indices):
+    def mimeData(self, indices):
         rows = []
         for index in indices:
             if index.row() in rows:
